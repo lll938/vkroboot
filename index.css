@@ -1,0 +1,1548 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: #000000;
+    color: #333;
+    line-height: 1.6;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+/* Header布局优化 */
+header {
+    background: black;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.header-content img {
+    height: 70px;
+    width: auto;
+}
+
+.header-text {
+    text-align: center;
+}
+
+.header-text h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .header-content img {
+        height: 40px;
+    }
+    
+    .header-text h1 {
+        font-size: 24px;
+    }
+}
+
+.connection-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.status-indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #e74c3c;
+}
+
+.status-indicator.connected {
+    background-color: #2ecc71;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+.main-content {
+    display: flex;
+    min-height: 700px;
+    gap: 0;
+    align-items: flex-start;
+}
+
+/* 左侧状态面板 - 紧凑布局 */
+.status-panel {
+    flex: 1;
+    background: #f8f9fa;
+    border-right: 1px solid #eaeaea;
+    display: flex;
+    padding: 0 25px 25px 25px;
+    flex-direction: column;
+    gap: 15px; /* 减少整体间距 */
+}
+
+/* 右侧控制面板 */
+.control-panel {
+    flex: 2;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.section {
+    margin-bottom: 15px;
+}
+
+.section-title {
+    font-size: 18px;
+    color: #2c3e50;
+    margin-bottom: 15px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #3498db;
+}
+
+.section-title i {
+    color: #3498db;
+}
+
+.control-group {
+    margin-bottom: 12px; /* 统一控制组底部间距 */
+    background: #f8f9fa;
+    padding: 12px; /* 减少内边距 */
+    border-radius: 8px;
+    border: 1px solid #eaeaea;
+    min-height: auto; /* 移除最小高度限制 */
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: #2c3e50;
+}
+
+select, input[type="number"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+select:focus, input[type="number"]:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+}
+
+.button {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.button:hover {
+    background-color: #2980b9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.button:disabled {
+    background-color: #95a5a6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.button.secondary {
+    background-color: #95a5a6;
+}
+
+.button.secondary:hover {
+    background-color: #7f8c8d;
+}
+
+.button.success {
+    background-color: #27ae60;
+}
+
+.button.success:hover {
+    background-color: #219653;
+}
+
+.button.danger {
+    background-color: #e74c3c;
+}
+
+.button.danger:hover {
+    background-color: #c0392b;
+}
+
+.button.warning {
+    background-color: #f39c12;
+}
+
+.button.warning:hover {
+    background-color: #e67e22;
+}
+
+.button.small {
+    padding: 6px 12px;
+    font-size: 12px;
+    min-width: auto;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+/* 设备连接区域 - 紧凑布局 */
+.connection-controls {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 0;
+    margin-bottom: 0; /* 移除底部间距 */
+}
+
+.connection-controls .control-group {
+    margin-bottom: 0;
+}
+
+.connection-controls .button-group {
+    margin-top: 8px; /* 减少按钮组顶部间距 */
+}
+
+.connection-controls .button {
+    flex: 1;
+    padding: 12px;
+}
+
+/* 设备连接区域标题调整 */
+.connection-controls .section-title {
+    margin-bottom: 12px; /* 减少标题间距 */
+}
+
+/* 设备状态区域 - 紧凑布局 */
+.status-panel .section:nth-child(2) { /* 设备状态区域 */
+    margin-top: 0;
+    padding-top: 0;
+}
+
+.status-panel .section:nth-child(2) .section-title {
+    margin-bottom: 12px; /* 减少标题底部间距 */
+    font-size: 17px; /* 稍微减小字体 */
+    padding-bottom: 6px;
+}
+
+/* 设备状态网格 - 紧凑布局 */
+.status-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px; /* 减少网格间距 */
+    margin-top: 10px; /* 减少顶部间距 */
+}
+
+.status-card {
+    background: white;
+    border-radius: 6px;
+    padding: 10px 12px; /* 减少内边距 */
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    border-left: 4px solid #3498db;
+    min-height: 65px; /* 减少最小高度 */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.status-card h3 {
+    font-size: 13px;
+    margin-bottom: 6px;
+    color: #2c3e50;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.status-card h3 i {
+    font-size: 12px;
+    color: #3498db;
+}
+
+.status-value {
+    font-size: 18px; /* 稍微减小字体 */
+    font-weight: bold;
+    color: #2c3e50;
+    line-height: 1.2;
+}
+
+.status-unit {
+    font-size: 12px;
+    color: #7f8c8d;
+    margin-left: 2px;
+}
+
+/* 扫描区域 */
+.scan-inputs {
+    display: flex;
+    gap: 15px;
+}
+
+.scan-result {
+    margin-top: 15px;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-radius: 6px;
+    min-height: 80px;
+    border: 1px dashed #ddd;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    overflow-y: auto;
+    max-height: 200px;
+}
+
+/* 紧凑扫描控制布局 */
+.scan-controls-compact {
+    display: flex;
+    gap: 15px;
+    align-items: flex-end;
+}
+
+.scan-controls-compact .control-group.compact {
+    margin-bottom: 0;
+    min-width: 0;
+    flex: 0 1 auto;
+}
+
+.scan-controls-compact .control-group.compact label {
+    font-size: 12px;
+    margin-bottom: 4px;
+    white-space: nowrap;
+}
+
+.scan-controls-compact .control-group.compact input {
+    width: 100%;
+    min-width: 110px;
+    max-width: 110px;
+}
+
+.scan-controls-compact .button {
+    min-width: 110px;
+    height: fit-content;
+    white-space: nowrap;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .scan-controls-compact {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+    
+    .scan-controls-compact .button {
+        min-width: auto;
+    }
+    
+    .scan-controls-compact .control-group.compact {
+        flex: none;
+    }
+    
+    .scan-controls-compact .control-group.compact input {
+        min-width: auto;
+        max-width: none;
+    }
+}
+
+/* 扫描过程显示样式 */
+.scan-progress {
+    background: white;
+    border: 1px solid #eaeaea;
+    border-radius: 8px;
+    padding: 15px;
+    margin-top: 15px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.progress-header h3 {
+    font-size: 16px;
+    color: #2c3e50;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.progress-stats {
+    display: flex;
+    gap: 15px;
+    font-size: 12px;
+    color: #7f8c8d;
+}
+
+.progress-bar-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 8px;
+    background: #ecf0f1;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #3498db, #2ecc71);
+    border-radius: 4px;
+    transition: width 0.3s ease;
+    width: 0%;
+}
+
+.progress-text {
+    font-size: 12px;
+    font-weight: bold;
+    color: #2c3e50;
+    min-width: 40px;
+}
+
+.scan-details {
+    border-top: 1px solid #ecf0f1;
+    padding-top: 10px;
+}
+
+.scan-status-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.scan-status-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px;
+    background: #f8f9fa;
+    border-radius: 6px;
+}
+
+.status-label {
+    font-size: 11px;
+    color: #7f8c8d;
+    margin-bottom: 4px;
+}
+
+.status-value {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.status-value.success {
+    color: #27ae60;
+}
+
+.status-value.error {
+    color: #e74c3c;
+}
+
+.status-value.info {
+    color: #3498db;
+}
+
+/* 设备选择区域 */
+.device-selector {
+    background: white;
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    margin-bottom: 20px;
+}
+
+/* 设备选择器单行布局 */
+.device-selector-single-row {
+    display: flex;
+    gap: 15px;
+    align-items: flex-end;
+}
+
+.device-select-control {
+    flex: 1;
+    min-width: 200px;
+}
+
+.device-select-control select {
+    width: 100%;
+}
+
+.id-input-pair {
+    display: flex;
+    gap: 15px;
+    flex: 1;
+}
+
+.id-input-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.id-input-group label {
+    font-size: 12px;
+    margin-bottom: 4px;
+    color: #666;
+}
+
+.id-input-group input {
+    width: 100%;
+    min-width: 80px;
+}
+
+.device-selector-control {
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+}
+
+.device-selector-control select {
+    flex: 0 1 50%; 
+    min-width: 200px;
+}
+
+.device-selector-control .button.small {
+    height: auto; 
+    align-self: stretch; 
+    padding: 10px 15px; 
+}
+
+.device-count {
+    display: none;
+}
+
+/* 移除设备选择器的蓝色分割线 */
+.device-selector .section-title {
+    border-bottom: none;
+    margin-bottom: 10px;
+    padding-bottom: 0;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .device-selector-single-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+    
+    .device-select-control {
+        min-width: auto;
+    }
+    
+    .device-selector-control select {
+        flex: none;
+        min-width: auto;
+        width: 100%;
+    }
+    
+    .device-selector-control .button.small {
+        align-self: auto;
+    }
+    
+    .id-input-pair {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+/* 电机控制区域 - 对称布局 */
+.control-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.control-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* 左侧控制列特定样式 */
+.left-controls .control-group {
+    background: #f8f9fa;
+    padding: 12px; /* 统一内边距 */
+    border-radius: 8px;
+    border: 1px solid #eaeaea;
+}
+
+/* 右侧控制列特定样式 */
+.right-controls .control-group {
+    background: #f8f9fa;
+    padding: 12px; /* 统一内边距 */
+    border-radius: 8px;
+    border: 1px solid #eaeaea;
+}
+
+/* ID管理 */
+.id-management-single-row {
+    display: flex;
+    gap: 15px;
+    align-items: flex-end;
+}
+
+/* 控制组件 */
+.baudrate-control, .control-mode, .position-control, .velocity-control, .current-control, .register-control-compact {
+    display: flex;
+    gap: 8px; /* 减少内部间距 */
+    align-items: center;
+}
+
+.position-control input, .velocity-control input, .current-control input {
+    flex: 1;
+    padding: 8px 10px; /* 减少输入框内边距 */
+    font-size: 13px;
+}
+
+.baudrate-control select, .control-mode select {
+    flex: 1;
+    padding: 8px 10px; /* 减少选择框内边距 */
+    font-size: 13px;
+}
+
+/* 设备管理 */
+.device-management {
+    display: flex;
+    gap: 15px;
+}
+
+.device-management .button {
+    flex: 1;
+    min-width: 120px;
+}
+
+/* 扭矩控制组 */
+.torque-button-group {
+    display: flex;
+    gap: 8px; /* 减少按钮间距 */
+	margin-top: 9px; /* 顶部间距 */
+}
+
+.torque-button-group .button {
+    flex: 1;
+    padding: 10px 12px; /* 调整按钮内边距 */
+    font-size: 13px;
+}
+
+/* 寄存器控制 - 紧凑布局 */
+.register-control-compact {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+}
+
+.register-inputs-compact {
+    display: flex;
+    gap: 10px;
+    flex: 1;
+}
+
+.register-input-group-compact {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.register-input-group-compact label {
+    font-size: 11px;
+    margin-bottom: 3px;
+    color: #666;
+}
+
+.register-input-group-compact input,
+.register-input-group-compact select {
+    padding: 8px 10px;
+    font-size: 13px;
+    width: 100%;
+}
+
+.register-buttons-compact {
+    display: flex;
+    gap: 10px;
+}
+
+.register-buttons-compact .button {
+    padding: 8px 12px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* 通信监控区域 - 调整间距 */
+.status-panel .section:nth-child(3) { /* 通信监控区域 */
+    margin-top: 5px; /* 减少与设备状态的间距 */
+}
+
+.monitor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.monitor-output {
+    height: 292px;
+    overflow-y: auto;
+    background-color: #1e1e1e;
+    color: #d4d4d4;
+    padding: 15px;
+    border-radius: 6px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    border: 1px solid #444;
+}
+
+.log-item {
+    margin-bottom: 5px;
+    padding: 3px 0;
+}
+
+.log-time {
+    color: #6a9955;
+}
+
+.log-info {
+    color: #9cdcfe;
+}
+
+.log-success {
+    color: #4ec9b0;
+}
+
+.log-warning {
+    color: #ce9178;
+}
+
+.log-error {
+    color: #f44747;
+}
+
+/* 状态样式 */
+.status-card.error {
+    border-left-color: #e74c3c;
+    background: linear-gradient(to right, #fff, #fdf2f2);
+}
+
+.status-card.warning {
+    border-left-color: #f39c12;
+    background: linear-gradient(to right, #fff, #fef9f2);
+}
+
+.status-card.success {
+    border-left-color: #27ae60;
+    background: linear-gradient(to right, #fff, #f2fdf2);
+}
+
+.status-value.error {
+    color: #e74c3c;
+}
+
+.status-value.warning {
+    color: #f39c12;
+}
+
+.status-value.success {
+    color: #27ae60;
+}
+
+/* 对称布局增强 */
+.control-column .control-group {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.control-column .control-group label {
+    margin-bottom: 10px;
+}
+
+/* 语言切换器样式 */
+.language-switcher {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    gap: 5px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 5px;
+    backdrop-filter: blur(10px);
+}
+
+.lang-btn {
+    background: transparent;
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 6px 12px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.3s ease;
+}
+
+.lang-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.lang-btn.active {
+    background: #3498db;
+    border-color: #3498db;
+    color: white;
+}
+
+/* 响应式设计 */
+@media (max-width: 900px) {
+    .main-content {
+        flex-direction: column;
+    }
+    
+    .status-panel {
+        border-right: none;
+        border-bottom: 1px solid #eaeaea;
+        padding-bottom: 25px;
+    }
+    
+    .scan-inputs {
+        flex-direction: column;
+    }
+    
+    .control-row {
+        flex-direction: column;
+    }
+    
+    .id-management-single-row {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .status-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .device-management {
+        flex-direction: column;
+    }
+    
+    .button-group {
+        flex-direction: column;
+    }
+    
+    .baudrate-control, .control-mode, .position-control, .velocity-control, .current-control {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .register-control-compact {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .register-inputs-compact {
+        flex-direction: column;
+    }
+    
+    .register-buttons-compact {
+        flex-direction: column;
+    }
+    
+    .torque-button-group {
+        flex-direction: column;
+    }
+    
+    .control-column .control-group {
+        min-height: auto;
+    }
+    
+    .control-panel {
+        gap: 10px;
+    }
+    
+    .section {
+        margin-bottom: 10px;
+    }
+    
+    .connection-controls .button-group {
+        flex-direction: column;
+    }
+}
+
+/* 小屏幕优化 */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    .container {
+        border-radius: 8px;
+    }
+    
+    header {
+        padding: 15px;
+    }
+    
+    .status-panel, .control-panel {
+        padding: 15px;
+    }
+    
+    .section-title {
+        font-size: 16px;
+    }
+    
+    .status-value {
+        font-size: 16px; /* 小屏幕上进一步减小 */
+    }
+    
+    .button {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+    
+    .status-card {
+        min-height: 60px; /* 小屏幕上进一步减小 */
+        padding: 8px 10px;
+    }
+    
+    /* 小屏幕上进一步压缩状态面板间距 */
+    .status-panel {
+        gap: 12px;
+        padding: 0 15px 15px 15px;
+    }
+    
+    .status-grid {
+        gap: 8px;
+    }
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .language-switcher {
+        position: relative;
+        top: auto;
+        right: auto;
+        justify-content: center;
+        margin-top: 10px;
+    }
+    
+    .header-content {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+/* 确保语言文本正确显示 */
+.lang-en, .lang-zh {
+    display: inline;
+}
+
+/* 选择框语言选项样式 */
+select option.lang-en,
+select option.lang-zh {
+    display: block;
+}
+
+/* 扫描设备区域调整 */
+.scan-section {
+    margin-bottom: 10px;
+}
+
+/* 电机控制区域特定调整 */
+.motor-control-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 确保所有区域顶部对齐 */
+.status-panel, .control-panel {
+    padding-top: 0;
+}
+
+/* 特别为Device Connection移除顶部间隔 */
+.status-panel .connection-controls:first-child {
+    margin-top: 0;
+    padding-top: 25px; /* 只在status-panel内添加顶部padding */
+}
+
+/* 确保Device Connection紧贴顶部 */
+.status-panel {
+    padding-top: 0;
+}
+
+/* 快速修复：移除所有顶部间距 */
+.container > header + .main-content {
+    margin-top: 0;
+}
+
+.status-panel .section:first-child,
+.control-panel .section:first-child {
+    padding-top: 25px;
+}
+
+/* 确保设备连接和状态区域之间没有额外的间距 */
+.status-panel > .section:first-child + .section {
+    margin-top: 0;
+    padding-top: 0;
+}
+
+/* 设备校准样式 - 调整边距与扭矩控制一致 */
+.calibration-result-display {
+    background: #f8f9fa;
+    padding: 6px 12px; /* 减少上下内边距 */
+    margin-bottom: 8px; /* 减少底部间距 */
+    text-align: center;
+    font-size: 14px;
+}
+
+.calibration-result-display span:last-child {
+    font-weight: bold;
+    color: #2c3e50;
+    margin-left: 8px;
+}
+
+.calibration-controls {
+    display: flex;
+    gap: 8px; /* 减少按钮间距 */
+}
+
+.calibration-controls .button {
+    flex: 1;
+    padding: 7px 10px; /* 减少按钮内边距 */
+    font-size: 12px; /* 减小字体大小 */
+}
+
+/* 位置控制样式 - 调整边距与控制模式一致 */
+.position-control-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px; /* 减少底部间距 */
+}
+
+.position-control-header label {
+    margin-bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    min-width: 120px;
+    font-size: 14px; /* 统一字体大小 */
+}
+
+.position-control {
+    display: flex;
+    gap: 8px; /* 减少内部间距 */
+    align-items: center;
+}
+
+.position-control input {
+    flex: 1;
+    padding: 8px 10px; /* 减少输入框内边距 */
+    font-size: 13px; /* 减小字体大小 */
+}
+
+.position-angle-display {
+    background: #f8f9fa;
+    border: 2px solid #eaeaea;
+    border-radius: 6px;
+    padding: 6px 8px; /* 减少内边距 */
+    text-align: center;
+    min-width: 70px; /* 减小最小宽度 */
+    font-size: 13px; /* 减小字体大小 */
+}
+
+.position-angle-display span {
+    font-weight: bold;
+    color: #2c3e50;
+    font-size: 13px; /* 减小字体大小 */
+}
+
+.position-slider-container {
+    margin-bottom: 12px;
+    position: relative;
+}
+
+.position-slider {
+    width: 100%;
+    height: 8px;
+    border-radius: 4px;
+    background: #e0e0e0;
+    outline: none;
+    -webkit-appearance: none;
+    margin-bottom: 5px;
+    position: relative;
+    z-index: 1;
+}
+
+/* 滑动条轨道背景 */
+.position-slider::before {
+    content: '';
+	position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: var(--slider-progress, 0%);
+    background: linear-gradient(90deg, #3498db, #2ecc71);
+    border-radius: 4px;
+    z-index: -1;
+    transition: width 0.1s ease;
+}
+
+/* Webkit浏览器滑块样式 */
+.position-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;           /* 圆点宽度 */
+    height: 20px;          /* 圆点高度 */
+    border-radius: 50%;    /* 圆形 */
+    background: #3498db;   /* 圆点颜色 */
+    cursor: pointer;
+    border: 2px solid white; /* 白色边框 */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2); /* 阴影效果 */
+    transition: all 0.2s ease;
+    position: relative;
+    z-index: 2;
+    
+    /* 确保在轨道中垂直居中 */
+    margin-top: -6px; /* 计算公式: (轨道高度8px - 圆点高度20px) / 2 = -6px */
+}
+
+.position-slider::-webkit-slider-thumb:hover {
+    background: #2980b9;
+    transform: scale(1.1);
+    box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+}
+
+.position-slider::-webkit-slider-track {
+    height: 8px;           /* 轨道高度 */
+    border-radius: 4px;
+    background: transparent; /* 让轨道透明，使用::before作为背景 */
+    border: none;
+}
+
+.position-slider::-webkit-slider-runnable-track {
+    height: 8px;
+    border-radius: 4px;
+    background: transparent;
+    border: none;
+}
+/* Firefox浏览器滑块样式 */
+.position-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #3498db;
+    cursor: pointer;
+    border: 2px solid white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    position: relative;
+    z-index: 2;
+}
+
+.position-slider::-moz-range-track {
+    height: 8px;
+    border-radius: 4px;
+    background: #e0e0e0;
+    border: none;
+}
+
+.position-slider::-moz-range-progress {
+    height: 8px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #3498db, #2ecc71);
+}
+
+.slider-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #7f8c8d;
+    margin-top: 5px;
+}
+
+/* 滑动条与标签在同一行 - 调整间距 */
+.slider-with-labels {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* 减少间距 */
+    flex: 1;
+    margin-left: 12px; /* 减少左边距 */
+}
+
+.slider-label {
+    font-size: 11px; /* 减小字体大小 */
+    color: #7f8c8d;
+    min-width: 22px; /* 减小最小宽度 */
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.slider-label.start {
+    text-align: left;
+}
+
+.slider-label.end {
+    text-align: right;
+}
+
+.slider-with-labels .position-slider {
+    flex: 1; /* 滑动条占据主要空间 */
+    margin: 0;
+}
+
+/* 移除旧的滑动条容器样式 */
+.position-slider-container {
+    display: none;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .calibration-controls {
+        flex-direction: column;
+        gap: 6px;
+    }
+    
+    .position-slider-container {
+        margin-bottom: 10px;
+    }
+    
+    .position-angle-display {
+        padding: 6px 8px;
+    }
+    
+    .position-angle-display span {
+        font-size: 13px;
+    }
+    
+    .position-control-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+    
+    .slider-with-labels {
+        margin-left: 0;
+        width: 100%;
+    }
+    
+    .position-control {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+    }
+    
+    .control-group {
+        padding: 10px; /* 小屏幕上进一步减少内边距 */
+    }
+}
+
+/* 小屏幕进一步调整 */
+@media (max-width: 480px) {
+    .calibration-result-display {
+        padding: 4px 8px;
+        font-size: 13px;
+    }
+    
+    .position-angle-display {
+        padding: 4px 6px;
+        min-width: 60px;
+    }
+    
+    .position-angle-display span {
+        font-size: 12px;
+    }
+    
+    .control-group {
+        padding: 8px;
+    }
+}
+
+/* 设备校准信息图标和提示框样式 - 大图版本 */
+.calibration-info-icon {
+    position: relative;
+    display: inline-block;
+    margin-left: 8px;
+    cursor: help;
+    font-size: 14px;
+    color: #3498db;
+}
+
+.calibration-tooltip {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    border: 2px solid #3498db;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    min-width: 500px; /* 增加最小宽度 */
+    max-width: 600px; /* 增加最大宽度 */
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+.calibration-tooltip img {
+    max-width: 100%;
+    width: 550px; /* 固定宽度，让图片更大 */
+    height: auto;
+    display: block;
+    margin-bottom: 12px;
+    border: 1px solid #eaeaea;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.calibration-tooltip p {
+    margin: 0;
+    font-size: 14px;
+    color: #2c3e50;
+    text-align: center;
+    font-weight: bold;
+    background: #f8f9fa;
+    padding: 8px 12px;
+    border-radius: 4px;
+}
+
+.calibration-info-icon:hover .calibration-tooltip {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* 确保提示框在控制面板内显示正常 */
+.control-group {
+    position: relative;
+}
+
+/* 响应式调整 - 大屏幕 */
+@media (min-width: 1200px) {
+    .calibration-tooltip {
+        min-width: 600px;
+        max-width: 700px;
+    }
+    
+    .calibration-tooltip img {
+        width: 650px; /* 在大屏幕上显示更大的图片 */
+    }
+}
+
+/* 响应式调整 - 中等屏幕 */
+@media (max-width: 1199px) and (min-width: 769px) {
+    .calibration-tooltip {
+        min-width: 450px;
+        max-width: 550px;
+    }
+    
+    .calibration-tooltip img {
+        width: 500px;
+    }
+}
+
+/* 响应式调整 - 小屏幕 */
+@media (max-width: 768px) {
+    .calibration-tooltip {
+        min-width: 90vw;
+        max-width: 95vw;
+        left: 0;
+        transform: translateX(0);
+        padding: 15px;
+    }
+    
+    .calibration-tooltip img {
+        width: 100%;
+        max-width: none;
+    }
+    
+    .calibration-info-icon:hover .calibration-tooltip {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 10000;
+    }
+}
+
+/* 防止图片被其他元素遮挡 */
+.calibration-tooltip {
+    z-index: 10000;
+}
+
+/* 设备校准头部布局 - 一行 */
+.calibration-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.calibration-header label {
+    margin-bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* 位置控制头部布局 - 一行 */
+.position-control-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px; /* 减少底部间距 */
+}
+
+.position-control-header label {
+    margin-bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0; /* 防止标签被压缩 */
+    min-width: 80px; /* 给标签预留足够空间 */
+    font-size: 14px; /* 统一字体大小 */
+}
+
+/* 滑动条与标签在同一行 */
+.slider-with-labels {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* 减少间距 */
+    flex: 1; /* 占据剩余空间 */
+    margin-left: 10px; /* 减少与标签保持间距 */
+}
+
+.slider-label {
+    font-size: 11px; /* 减小字体大小 */
+    color: #7f8c8d;
+    min-width: 22px; /* 减小最小宽度 */
+    text-align: center;
+    flex-shrink: 0; /* 防止标签被压缩 */
+}
+
+.slider-label.start {
+    text-align: left;
+}
+
+.slider-label.end {
+    text-align: right;
+}
+
+.slider-with-labels .position-slider {
+    flex: 1; /* 滑动条占据主要空间 */
+    margin: 0;
+}
+
+/* 移除旧的滑动条容器样式 */
+.position-slider-container {
+    display: none;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .position-control-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+    
+    .slider-with-labels {
+        margin-left: 0;
+        width: 100%;
+    }
+    
+    .slider-label.start,
+    .slider-label.end {
+        text-align: center;
+    }
+}
+
+/* 小屏幕进一步调整 */
+@media (max-width: 480px) {
+    .position-control-header label {
+        min-width: 100px;
+        font-size: 14px;
+    }
+    
+    .slider-label {
+        font-size: 11px;
+        min-width: 20px;
+    }
+}

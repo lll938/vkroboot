@@ -1,0 +1,678 @@
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIAR Series Servo Motor Control</title>
+    <link rel="stylesheet" type="text/css" href="index.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="server.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <img src="logo.jpg" alt="SIAR Logo">
+                <div class="header-text">
+                    <h1> 
+                        <span class="lang-en">SIAR Series Servo Motor Control System</span>
+                        <span class="lang-zh" style="display: none">SIAR系列伺服电机控制系统</span>
+                    </h1>
+                    <div class="connection-status">
+                        <span class="status-indicator"></span>
+                        <span id="statusText">
+                            <span class="lang-en">Status: Disconnected</span>
+                            <span class="lang-zh" style="display: none">状态：已断开</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="language-switcher">
+                <button class="lang-btn active" data-lang="en">English</button>
+                <button class="lang-btn" data-lang="zh">中文</button>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <!-- 左侧状态面板 -->
+            <div class="status-panel">
+                <!-- 设备连接区域 -->
+                <div class="section connection-controls">
+                    <h2 class="section-title">
+                        <i class="fas fa-plug"></i> 
+                        <span class="lang-en">Device Connection</span>
+                        <span class="lang-zh" style="display: none">设备连接</span>
+                    </h2>
+                    
+                    <div class="control-group">
+                        <label for="baudRate">
+                            <span class="lang-en">Baud Rate</span>
+                            <span class="lang-zh" style="display: none">波特率设置</span>
+                        </label>
+                        <select id="baudRate">
+                            <option value="1000000">1,000,000 bps</option>
+                            <option value="2000000">2,000,000 bps</option>
+                            <option value="115200">115,200 bps</option>
+                            <option value="57600">57,600 bps</option>
+                            <option value="9600">9,600 bps</option>
+							<option value ="3000000">3000000 bps</option>
+							<option value ="4000000">4000000 bps</option>
+							<option value ="6000000">6000000 bps</option>
+                        </select>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button class="button" id="connectBtn">
+                            <i class="fas fa-link"></i> 
+                            <span class="lang-en">Connect</span>
+                            <span class="lang-zh" style="display: none">连接</span>
+                        </button>
+                        <button class="button secondary" id="disconnectBtn" disabled>
+                            <i class="fas fa-unlink"></i> 
+                            <span class="lang-en">Disconnect</span>
+                            <span class="lang-zh" style="display: none">断开</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 设备状态区域 -->
+                <div class="section">
+                    <h2 class="section-title">
+                        <i class="fas fa-chart-bar"></i> 
+                        <span class="lang-en">Device Status</span>
+                        <span class="lang-zh" style="display: none">设备状态</span>
+                    </h2>
+                    
+                    <div class="status-grid">
+                        <div class="status-card">
+                            <h3><i class="fas fa-microchip"></i> 
+                                <span class="lang-en">Model</span>
+                                <span class="lang-zh" style="display: none">设备型号</span>
+                            </h3>
+                            <div class="status-value" id="modelValue">
+                                <span class="lang-en">Unknown</span>
+                                <span class="lang-zh" style="display: none">未知</span>
+                            </div>
+                        </div>
+                        
+                        <div class="status-card">
+                            <h3><i class="fas fa-code-branch"></i> 
+                                <span class="lang-en">Firmware</span>
+                                <span class="lang-zh" style="display: none">固件版本</span>
+                            </h3>
+                            <div class="status-value" id="firmwareValue">
+                                <span class="lang-en">Unknown</span>
+                                <span class="lang-zh" style="display: none">未知</span>
+                            </div>
+                        </div>
+                        
+                        <div class="status-card">
+                            <h3><i class="fas fa-cog"></i> 
+                                <span class="lang-en">Current Mode</span>
+                                <span class="lang-zh" style="display: none">当前模式</span>
+                            </h3>
+                            <div class="status-value" id="modeValue">
+                                <span class="lang-en">Unknown</span>
+                                <span class="lang-zh" style="display: none">未知</span>
+                            </div>
+                        </div>
+                        
+                        <div class="status-card">
+                            <h3><i class="fas fa-arrows-alt-h"></i> 
+                                <span class="lang-en">Position</span>
+                                <span class="lang-zh" style="display: none">当前位置</span>
+                            </h3>
+                            <div class="status-value" id="positionValue">0 
+                                <span class="status-unit">
+                                    <span class="lang-en">pulse</span>
+                                    <span class="lang-zh" style="display: none">脉冲</span>
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <div class="status-card">
+                            <h3><i class="fas fa-tachometer-alt"></i> 
+                                <span class="lang-en">Velocity</span>
+                                <span class="lang-zh" style="display: none">当前速度</span>
+                            </h3>
+                            <div class="status-value" id="velocityValue">0 
+                                <span class="status-unit">RPM</span>
+                            </div>
+                        </div>
+                        
+                        <div class="status-card">
+                            <h3><i class="fas fa-bolt"></i> 
+                                <span class="lang-en">Current</span>
+                                <span class="lang-zh" style="display: none">当前电流</span>
+                            </h3>
+                            <div class="status-value" id="currentValue">0 
+                                <span class="status-unit">mA</span>
+                            </div>
+                        </div>
+                        
+                        <div class="status-card">
+                            <h3><i class="fas fa-thermometer-half"></i> 
+                                <span class="lang-en">Temperature</span>
+                                <span class="lang-zh" style="display: none">电机温度</span>
+                            </h3>
+                            <div class="status-value" id="temperatureValue">0 
+                                <span class="status-unit">°C</span>
+                            </div>
+                        </div>
+                        
+                        <div class="status-card">
+                            <h3><i class="fas fa-battery-three-quarters"></i> 
+                                <span class="lang-en">Voltage</span>
+                                <span class="lang-zh" style="display: none">电压</span>
+                            </h3>
+                            <div class="status-value" id="voltageValue">0 
+                                <span class="status-unit">V</span>
+                            </div>
+                        </div>
+                        
+                        <div class="status-card">
+                            <h3><i class="fas fa-exclamation-triangle"></i> 
+                                <span class="lang-en">Error Status</span>
+                                <span class="lang-zh" style="display: none">错误状态</span>
+                            </h3>
+                            <div class="status-value" id="errorValue">
+                                <span class="lang-en">Normal</span>
+                                <span class="lang-zh" style="display: none">正常</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 通信监控区域 -->
+                <div class="section">
+                    <div class="monitor-header">
+                        <h2 class="section-title">
+                            <i class="fas fa-eraser"></i> 
+                            <span class="lang-en">Communication Monitor</span>
+                            <span class="lang-zh" style="display: none">通信监控</span>
+                        </h2>
+                        <button class="button secondary small" id="clearMonitorBtn">
+                            <i class="fas fa-trash"></i> 
+                            <span class="lang-en">Clear</span>
+                            <span class="lang-zh" style="display: none">清除监控日志</span>
+                        </button>
+                    </div>
+                    <div class="monitor-output" id="monitorOutput">
+                        <div class="log-item">
+                            <span class="log-time">[System]</span>
+                            <span class="log-info lang-en">SIAR Servo Motor Control System loaded</span>
+                            <span class="log-info lang-zh" style="display: none">SIAR伺服电机控制系统已加载</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 右侧控制面板 -->
+            <div class="control-panel">
+                <!-- 扫描设备区域 -->
+                <div class="section scan-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-search"></i> 
+                        <span class="lang-en">Scan Devices</span>
+                        <span class="lang-zh" style="display: none">扫描设备</span>
+                    </h2>
+                    
+                    <div class="scan-controls-compact">
+                        <div class="control-group compact">
+                            <label for="startId">
+                                <span class="lang-en">Start ID</span>
+                                <span class="lang-zh" style="display: none">起始ID</span>
+                            </label>
+                            <input type="number" id="startId" value="1" min="1" max="252">
+                        </div>
+                        
+                        <div class="control-group compact">
+                            <label for="endId">
+                                <span class="lang-en">End ID</span>
+                                <span class="lang-zh" style="display: none">结束ID</span>
+                            </label>
+                            <input type="number" id="endId" value="15" min="1" max="252">
+                        </div>
+                        
+                        <button class="button" id="scanBtn" disabled>
+                            <i class="fas fa-satellite-dish"></i> 
+                            <span class="lang-en">Start Scan</span>
+                            <span class="lang-zh" style="display: none">开始扫描</span>
+                        </button>
+                        <button class="button secondary" id="stopScanBtn" disabled>
+                            <i class="fas fa-stop"></i> 
+                            <span class="lang-en">Stop</span>
+                            <span class="lang-zh" style="display: none">停止扫描</span>
+                        </button>
+                    </div>
+                    <div class="scan-result" id="scanResult">
+                        <span class="lang-en">No scan results yet...</span>
+                        <span class="lang-zh" style="display: none">暂无扫描结果...</span>
+                    </div>
+                </div>
+                
+                <!-- 电机控制区域 -->
+                <div class="section motor-control-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-sliders-h"></i> 
+                        <span class="lang-en">Motor Control</span>
+                        <span class="lang-zh" style="display: none">电机控制</span>
+                    </h2>
+                    
+                    <!-- 设备选择区域 - 单行布局 -->
+                    <div class="section device-selector">
+                        <div class="device-selector-single-row">
+                            <div class="device-select-control">
+                                <select id="deviceSelector">
+                                    <option value="" class="lang-en">-- Select Device --</option>
+                                    <option value="" class="lang-zh" style="display: none">-- 请选择设备 --</option>
+                                </select>
+                            </div>
+                            
+                            <div class="id-input-pair">
+                                <div class="id-input-group">
+                                    <label for="currentId">
+                                        <span class="lang-en">Current ID</span>
+                                        <span class="lang-zh" style="display: none">当前ID</span>
+                                    </label>
+                                    <input type="number" id="currentId" value="1" min="1" max="252">
+                                </div>
+                                <div class="id-input-group">
+                                    <label for="newId">
+                                        <span class="lang-en">New ID</span>
+                                        <span class="lang-zh" style="display: none">新ID</span>
+                                    </label>
+                                    <input type="number" id="newId" value="1" min="1" max="252">
+                                </div>
+                            </div>
+                            
+                            <button class="button" id="changeIdBtn" disabled>
+                                <i class="fas fa-id-card"></i> 
+                                <span class="lang-en">Change ID</span>
+                                <span class="lang-zh" style="display: none">更改ID</span>
+                            </button>
+                        </div>
+                    </div>
+                
+                    <div class="control-row">
+                        <!-- 左侧控制列 -->
+                        <div class="control-column left-controls">
+                            <!-- 设备校准 -->
+                            <div class="control-group">
+                                <div class="calibration-header">
+                                    <label class="lang-en">Device Calibration 
+                                        <span class="calibration-info-icon">ℹ️
+                                            <div class="calibration-tooltip">
+                                                <img src="校准寄存器含义表.png" alt="校准寄存器含义表">
+                                                <p>表 1 校准寄存器（403）含义</p>
+                                            </div>
+                                        </span>
+                                    </label>
+                                    <label class="lang-zh" style="display: none">设备校准
+                                        <span class="calibration-info-icon">ℹ️
+                                            <div class="calibration-tooltip">
+                                                <img src="校准寄存器含义表.png" alt="校准寄存器含义表">
+                                                <p>表 1 校准寄存器（403）含义</p>
+                                            </div>
+                                        </span>
+                                    </label>
+                                    
+                                    <div class="calibration-result-display">
+                                        <span class="lang-en">Calibration Result:</span>
+                                        <span class="lang-zh" style="display: none">校准结果:</span>
+                                        <span id="calibrationResultValue">0</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="calibration-controls">
+                                    <button class="button success" id="saveZeroBtn" disabled>
+                                        <i class="fas fa-save"></i> 
+                                        <span class="lang-en">Save Zero</span>
+                                        <span class="lang-zh" style="display: none">保存零位</span>
+                                    </button>
+                                    <button class="button warning" id="calibrateBtn" disabled>
+                                        <i class="fas fa-wrench"></i> 
+                                        <span class="lang-en">Calibrate</span>
+                                        <span class="lang-zh" style="display: none">校准</span>
+                                    </button>
+                                    <button class="button secondary" id="readCalibrationBtn" disabled>
+                                        <i class="fas fa-sync"></i> 
+                                        <span class="lang-en">Read</span>
+                                        <span class="lang-zh" style="display: none">读取</span>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- 控制模式 -->
+                            <div class="control-group">
+                                <label for="controlMode">
+                                    <span class="lang-en">Control Mode</span>
+                                    <span class="lang-zh" style="display: none">控制模式</span>
+                                </label>
+                                <div class="control-mode">
+                                    <select id="controlMode">
+                                        <option value="0" class="lang-en">0 - Current</option>
+										<option value="0" class="lang-zh" style="display: none;">0 - 电流</option>
+                                        <option value="1" class="lang-en">1 - Velocity</option>
+										<option value="1" class="lang-zh" style="display: none;">1 - 速度</option>
+                                        <option value="3" class="lang-en">3 - Position</option>
+										<option value="3" class="lang-zh" style="display: none;">3 - 位置</option>
+                                    </select>
+                                    <button class="button secondary" id="readControlModeBtn" disabled>
+                                        <i class="fas fa-sync"></i> 
+                                        <span class="lang-en">Read</span>
+                                        <span class="lang-zh" style="display: none">读取</span>
+                                    </button>
+                                    <button class="button success" id="setControlModeBtn" disabled>
+                                        <i class="fas fa-check"></i> 
+                                        <span class="lang-en">Set</span>
+                                        <span class="lang-zh" style="display: none">设置</span>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- 电流控制 -->
+                            <div class="control-group">
+                                <label for="currentInput">
+                                    <span class="lang-en">Current Control (0.01A)</span>
+                                    <span class="lang-zh" style="display: none">电流控制 (0.01A)</span>
+                                </label>
+                                <div class="current-control">
+                                    <input type="number" id="currentInput" value="100" min="-2080" max="2080" step="10">
+                                    <button class="button secondary" id="readCurrentBtn" disabled>
+                                        <i class="fas fa-sync"></i> 
+                                        <span class="lang-en">Read</span>
+                                        <span class="lang-zh" style="display: none">读取</span>
+                                    </button>
+                                    <button class="button success" id="setCurrentBtn" disabled>
+                                        <i class="fas fa-bolt"></i> 
+                                        <span class="lang-en">Set</span>
+                                        <span class="lang-zh" style="display: none">设置</span>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- 读取寄存器 -->
+                            <div class="control-group">
+                                <label class="lang-en">Read Register</label>
+                                <label class="lang-zh" style="display: none">读取寄存器</label>
+                                <div class="register-control-compact">
+                                    <div class="register-inputs-compact">
+                                        <div class="register-input-group-compact">
+                                            <label for="readRegAddress">
+                                                <span class="lang-en">Address</span>
+                                                <span class="lang-zh" style="display: none">寄存器地址</span>
+                                            </label>
+                                            <input type="number" id="readRegAddress" value="0" min="0" max="65535" placeholder="Address">
+                                        </div>
+                                        <div class="register-input-group-compact">
+                                            <label for="readRegLength">
+                                                <span class="lang-en">Length</span>
+                                                <span class="lang-zh" style="display: none">数据长度</span>
+                                            </label>
+                                            <select id="readRegLength">
+                                                <option value="1" class="lang-en">1 byte</option>
+                                                <option value="1" class="lang-zh" style="display: none">1 字节</option>
+                                                <option value="2" class="lang-en">2 bytes</option>
+                                                <option value="2" class="lang-zh" style="display: none">2 字节</option>
+                                                <option value="4" selected class="lang-en">4 bytes</option>
+                                                <option value="4" selected class="lang-zh" style="display: none">4 字节</option>
+                                            </select>
+                                        </div>
+                                        <div class="register-input-group-compact">
+                                            <label for="readRegValue">
+                                                <span class="lang-en">Value</span>
+                                                <span class="lang-zh" style="display: none">读取值</span>
+                                            </label>
+                                            <input type="number" id="readRegValue" value="0" placeholder="Value" readonly>
+                                        </div>
+                                    </div>
+                                    <div class="register-buttons-compact">
+                                        <button class="button secondary" id="readRegisterBtn" disabled>
+                                            <i class="fas fa-sync"></i> 
+                                            <span class="lang-en">Read</span>
+                                            <span class="lang-zh" style="display: none">读取</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 设备管理 -->
+                            <div class="control-group">
+                                <label class="lang-en">Device Management</label>
+                                <label class="lang-zh" style="display: none">设备管理</label>
+                                <div class="device-management">
+                                    <button class="button warning" id="rebootBtn" disabled>
+                                        <i class="fas fa-redo"></i> 
+                                        <span class="lang-en">Reboot</span>
+                                        <span class="lang-zh" style="display: none">重启设备</span>
+                                    </button>
+                                    <button class="button danger" id="resetBtn" disabled>
+                                        <i class="fas fa-undo"></i> 
+                                        <span class="lang-en">Factory Reset</span>
+                                        <span class="lang-zh" style="display: none">恢复出厂</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 右侧控制列 -->
+                        <div class="control-column right-controls">
+                            <!-- 扭矩控制 -->
+                            <div class="control-group">
+                                <label class="lang-en">Torque Control</label>
+                                <label class="lang-zh" style="display: none">扭矩控制</label>
+                                <div class="torque-button-group">
+                                    <button class="button success" id="enableTorqueBtn" disabled>
+                                        <i class="fas fa-power-off"></i> 
+                                        <span class="lang-en">Enable</span>
+                                        <span class="lang-zh" style="display: none">启用扭矩</span>
+                                    </button>
+                                    <button class="button danger" id="disableTorqueBtn" disabled>
+                                        <i class="fas fa-ban"></i> 
+                                        <span class="lang-en">Disable</span>
+                                        <span class="lang-zh" style="display: none">禁用扭矩</span>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- 位置控制 - 修改为与标签同一行 -->
+                            <div class="control-group">
+                                <div class="position-control-header">
+                                    <label for="positionInput">
+                                        <span class="lang-en">Position Control</span>
+                                        <span class="lang-zh" style="display: none">位置控制</span>
+                                    </label>
+                                    
+                                    <!-- 滑动条与标签在同一行 -->
+                                    <div class="slider-with-labels">
+                                        <span class="slider-label start">0°</span>
+                                        <input type="range" id="positionSlider" min="0" max="16384" value="0" class="position-slider">
+                                        <span class="slider-label end">360°</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="position-control">
+                                    <!-- 角度显示 -->
+                                    <div class="position-angle-display">
+                                        <span id="positionAngleValue">0.0°</span>
+                                    </div>
+                                    <input type="number" id="positionInput" value="0" min="0" max="16384">
+                                    <button class="button secondary" id="readPositionBtn" disabled>
+                                        <i class="fas fa-sync"></i> 
+                                        <span class="lang-en">Read</span>
+                                        <span class="lang-zh" style="display: none">读取</span>
+                                    </button>
+                                    <button class="button success" id="setPositionBtn" disabled>
+                                        <i class="fas fa-check"></i> 
+                                        <span class="lang-en">Set</span>
+                                        <span class="lang-zh" style="display: none">设置</span>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- 速度控制 -->
+                            <div class="control-group">
+                                <label for="velocityInput">
+                                    <span class="lang-en">Velocity Control (0.01rpm)</span>
+                                    <span class="lang-zh" style="display: none">速度控制(0.01rpm)</span>
+                                </label>
+                                <div class="velocity-control">
+                                    <input type="number" id="velocityInput" value="100">
+                                    <button class="button secondary" id="readVelocityBtn" disabled>
+                                        <i class="fas fa-sync"></i> 
+                                        <span class="lang-en">Read</span>
+                                        <span class="lang-zh" style="display: none">读取</span>
+                                    </button>
+                                    <button class="button success" id="setVelocityBtn" disabled>
+                                        <i class="fas fa-check"></i> 
+                                        <span class="lang-en">Set</span>
+                                        <span class="lang-zh" style="display: none">设置</span>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- 设置寄存器 -->
+                            <div class="control-group">
+                                <label class="lang-en">Write Register</label>
+                                <label class="lang-zh" style="display: none">设置寄存器</label>
+                                <div class="register-control-compact">
+                                    <div class="register-inputs-compact">
+                                        <div class="register-input-group-compact">
+                                            <label for="writeRegAddress">
+                                                <span class="lang-en">Address</span>
+                                                <span class="lang-zh" style="display: none">寄存器起始地址</span>
+                                            </label>
+                                            <input type="number" id="writeRegAddress" value="0" min="0" max="65535" placeholder="Address">
+                                        </div>
+                                        <div class="register-input-group-compact">
+                                            <label for="writeRegLength">
+                                                <span class="lang-en">Length</span>
+                                                <span class="lang-zh" style="display: none">数据长度</span>
+                                            </label>
+                                            <select id="writeRegLength">
+                                                <option value="1" class="lang-en">1 byte</option>
+                                                <option value="1" class="lang-zh" style="display: none">1 字节</option>
+                                                <option value="2" class="lang-en">2 bytes</option>
+                                                <option value="2" class="lang-zh" style="display: none">2 字节</option>
+                                                <option value="4" selected class="lang-en">4 bytes</option>
+                                                <option value="4" selected class="lang-zh" style="display: none">4 字节</option>
+                                            </select>
+                                        </div>
+                                        <div class="register-input-group-compact">
+                                            <label for="writeRegValue">
+                                                <span class="lang-en">Value</span>
+                                                <span class="lang-zh" style="display: none">写入值</span>
+                                            </label>
+                                            <input type="number" id="writeRegValue" value="0" placeholder="Value">
+                                        </div>
+                                    </div>
+                                    <div class="register-buttons-compact">
+                                        <button class="button success" id="writeRegisterBtn" disabled>
+                                            <i class="fas fa-edit"></i> 
+                                            <span class="lang-en">Write</span>
+                                            <span class="lang-zh" style="display: none">设置</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 波特率设置 -->
+                            <div class="control-group">
+                                <label for="baudrateSelect">
+                                    <span class="lang-en">Baud Rate</span>
+                                    <span class="lang-zh" style="display: none">设置波特率</span>
+                                </label>
+                                <div class="baudrate-control">
+                                    <select id="baudrateSelect">
+                                        <option value="0">0 - 9600bps</option>
+                                        <option value="1">1 - 57600bps</option>
+                                        <option value="2">2 - 115200bps</option>
+                                        <option value="3">3 - 1000000bps</option>
+                                        <option value="4">4 - 2000000bps</option>
+										<option value ="5">5 - 3000000bps</option>
+										<option value ="6">6 - 4000000bps</option>
+										<option value ="7">7 - 6000000bps</option>
+                                    </select>
+                                    <button class="button secondary" id="readBaudrateBtn" disabled>
+                                        <i class="fas fa-sync"></i> 
+                                        <span class="lang-en">Read</span>
+                                        <span class="lang-zh" style="display: none">读取</span>
+                                    </button>
+                                    <button class="button success" id="setBaudrateBtn" disabled>
+                                        <i class="fas fa-check"></i> 
+                                        <span class="lang-en">Set</span>
+                                        <span class="lang-zh" style="display: none">设置</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 语言切换功能
+        document.addEventListener('DOMContentLoaded', function() {
+            const langButtons = document.querySelectorAll('.lang-btn');
+            
+            langButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const lang = this.getAttribute('data-lang');
+                    
+                    // 更新按钮状态
+                    langButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // 切换语言显示
+                    document.querySelectorAll('.lang-en').forEach(el => {
+                        el.style.display = lang === 'en' ? 'inline' : 'none';
+                    });
+                    document.querySelectorAll('.lang-zh').forEach(el => {
+                        el.style.display = lang === 'zh' ? 'inline' : 'none';
+                    });
+                    
+                    // 更新选择框中的选项
+                    updateSelectOptions(lang);
+                });
+            });
+            
+            function updateSelectOptions(lang) {
+                // 更新设备选择器
+                const deviceSelector = document.getElementById('deviceSelector');
+                const options = deviceSelector.querySelectorAll('option');
+                options.forEach(option => {
+                    if (option.classList.contains('lang-en')) {
+                        option.style.display = lang === 'en' ? 'block' : 'none';
+                    } else if (option.classList.contains('lang-zh')) {
+                        option.style.display = lang === 'zh' ? 'block' : 'none';
+                    }
+                });
+                
+                // 更新寄存器长度选择器
+                const regLengthSelects = [
+                    document.getElementById('readRegLength'),
+                    document.getElementById('writeRegLength')
+                ];
+                
+                regLengthSelects.forEach(select => {
+                    if (select) {
+                        const options = select.querySelectorAll('option');
+                        options.forEach(option => {
+                            if (option.classList.contains('lang-en')) {
+                                option.style.display = lang === 'en' ? 'block' : 'none';
+                            } else if (option.classList.contains('lang-zh')) {
+                                option.style.display = lang === 'zh' ? 'block' : 'none';
+                            }
+                        });
+                    }
+                });
+            }
+            
+            // 默认显示中文
+            document.querySelector('.lang-btn[data-lang="zh"]').click();
+        });
+    </script>
+</body>
+</html>
